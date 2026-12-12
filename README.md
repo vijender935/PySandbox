@@ -1,6 +1,8 @@
 # Dynamic Python MCP
 
-Modal-based MCP server jo Claude ko **kahin bhi Python code chalane** deta hai, dynamic `pip install` aur GPU ke saath.
+Modal-based MCP server jo Claude / Grok ko **kahin bhi Python code chalane** deta hai, dynamic `pip install` aur GPU ke saath.
+
+**Modal app:** `dynamic-python-mcp` · **Repo:** `vijender935/PySandbox` · See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Features
 
@@ -10,11 +12,13 @@ Modal-based MCP server jo Claude ko **kahin bhi Python code chalane** deta hai, 
 - Do modes: `wait=True` (result turant) aur `wait=False` (fire-and-forget)
 - Code khatam hote hi sandbox **apne aap band** hota hai (idle GPU ka bill nahi)
 - `max_containers` limit
+- Secret URL path (`MCP_PATH_TOKEN`) so the MCP route is not public by default
 
 ## One-time setup
 
-1. Modal secret **`google-drive`**: Drive credentials (sirf sandbox ko milta hai).
-2. GitHub repo secrets: `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET`.
+1. Modal secret **`mcp-path-token`**: key `MCP_PATH_TOKEN` (random string, min 24 chars).
+2. Modal secret **`google-drive`**: Drive credentials (sandbox only).
+3. GitHub repo secrets: `MODAL_TOKEN_ID`, `MODAL_TOKEN_SECRET`.
 
 ## Deploy
 
@@ -22,15 +26,17 @@ Modal-based MCP server jo Claude ko **kahin bhi Python code chalane** deta hai, 
 modal deploy modal_dynamic_mcp.py
 ```
 
-`main` pe push karne par GitHub Actions bhi deploy karta hai (`.github/workflows/deploy.yml`).
+`main` pe push → GitHub Actions (`.github/workflows/deploy.yml`) bhi deploy karta hai.
 
 ## Connect
 
-Claude mein **Streamable HTTP** MCP server ke roop mein ye URL add karo:
+Streamable HTTP MCP URL:
 
+```text
+https://<workspace>--dynamic-python-mcp-web.modal.run/mcp/<MCP_PATH_TOKEN>
 ```
-https://<workspace>--dynamic-python-mcp-web.modal.run/mcp
-```
+
+Token ke bina path 404 deta hai. Token kabhi commit mat karo.
 
 ## Tool: `run_python`
 
