@@ -4,7 +4,7 @@ import asyncio
 import modal
 from typing import Optional, List
 
-APP_VERSION = "2026-10-01-secret-url"
+APP_VERSION = "2026-12-12-repo-named-app"
 
 # ---------- Limits ----------
 MAX_WAIT_SECONDS = 540       # wait=True cap (web function ke 600s timeout se pehle)
@@ -30,7 +30,7 @@ GPU_MAP = {
     "B200": "B200",
 }
 
-app = modal.App("dynamic-python-mcp")
+app = modal.App("PySandbox")
 
 image = (
     modal.Image.debian_slim(python_version="3.12")
@@ -216,7 +216,7 @@ def web():
         )
 
     # Token ko kabhi print/log nahi karna
-    print(f"Starting Dynamic Python MCP {APP_VERSION}")
+    print(f"Starting PySandbox MCP {APP_VERSION}")
 
     # Endpoint: /mcp/<MCP_PATH_TOKEN> (secret URL)
     mcp_app = mcp.http_app(

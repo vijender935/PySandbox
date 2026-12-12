@@ -5,13 +5,13 @@
 | Item | Value |
 |------|--------|
 | **GitHub repo** | `vijender935/PySandbox` |
-| **Modal app name** | `dynamic-python-mcp` |
+| **Modal app name** | `PySandbox` |
 | **Entry file** | `modal_dynamic_mcp.py` |
 | **Deploy command** | `modal deploy modal_dynamic_mcp.py` |
 | **CI** | `.github/workflows/deploy.yml` (push to `main` + workflow_dispatch) |
 | **Web function** | `web` (ASGI / Streamable HTTP MCP) |
 
-This is the **only** Modal app owned by this repo. Do not deploy other app names from here.
+App name matches the repo name. Do not deploy under other names from this repo.
 
 ## Secrets (Modal dashboard)
 
@@ -30,15 +30,16 @@ This is the **only** Modal app owned by this repo. Do not deploy other app names
 ## MCP URL shape
 
 ```text
-https://<workspace>--dynamic-python-mcp-web.modal.run/mcp/<MCP_PATH_TOKEN>
+https://<workspace>--pysandbox-web.modal.run/mcp/<MCP_PATH_TOKEN>
 ```
 
-Without the path token the MCP path does not exist (404). Never commit the token.
+(Exact hostname is shown in the Modal dashboard after deploy.) Without the path token the MCP path does not exist (404). Never commit the token.
 
-## Related Modal apps (other repos — do not deploy from here)
+## Related Modal apps (other repos)
 
 | Modal app | Repo |
 |-----------|------|
-| `gpu-agent` | `vijender935/GPUAlchemy` |
-| `multimodal-rag-search` | `vijender935/OmniRecall` |
-| `rag-search-mcp` | **STOPPED / legacy** — replaced by `multimodal-rag-search` |
+| `GPUAlchemy` | `vijender935/GPUAlchemy` |
+| `OmniRecall` | `vijender935/OmniRecall` |
+
+Legacy names (`dynamic-python-mcp`, `gpu-agent`, `multimodal-rag-search`, `rag-search-mcp`) are retired — stop them after the renamed apps are live.

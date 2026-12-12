@@ -1,8 +1,8 @@
-# Dynamic Python MCP
+# PySandbox
 
 Modal-based MCP server jo Claude / Grok ko **kahin bhi Python code chalane** deta hai, dynamic `pip install` aur GPU ke saath.
 
-**Modal app:** `dynamic-python-mcp` · **Repo:** `vijender935/PySandbox` · See [DEPLOYMENT.md](DEPLOYMENT.md).
+**Modal app:** `PySandbox` · **Repo:** `vijender935/PySandbox` · See [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Features
 
@@ -30,10 +30,10 @@ modal deploy modal_dynamic_mcp.py
 
 ## Connect
 
-Streamable HTTP MCP URL:
+Streamable HTTP MCP URL (hostname Modal dashboard pe milega):
 
 ```text
-https://<workspace>--dynamic-python-mcp-web.modal.run/mcp/<MCP_PATH_TOKEN>
+https://<workspace>--pysandbox-web.modal.run/mcp/<MCP_PATH_TOKEN>
 ```
 
 Token ke bina path 404 deta hai. Token kabhi commit mat karo.
