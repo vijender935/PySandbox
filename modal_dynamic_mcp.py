@@ -6,15 +6,13 @@ from typing import Optional, List
 
 APP_VERSION = "2026-12-12-repo-named-app"
 
-# ---------- Limits ----------
-MAX_WAIT_SECONDS = 540       # wait=True cap (web function ke 600s timeout se pehle)
-MIN_TIMEOUT_SECONDS = 10     # Modal sandbox ka minimum timeout
-MAX_TIMEOUT_SECONDS = 86400  # sandbox ki max life: 24 ghante
-MAX_OUTPUT_CHARS = 20000     # isse bada output truncate hota hai
-MAX_CONTAINERS = 5           # ek saath max containers (bill / abuse control)
-MIN_PATH_TOKEN_LENGTH = 24   # secret URL token ki minimum length
+MAX_WAIT_SECONDS = 540
+MIN_TIMEOUT_SECONDS = 10
+MAX_TIMEOUT_SECONDS = 86400
+MAX_OUTPUT_CHARS = 20000
+MAX_CONTAINERS = 5
+MIN_PATH_TOKEN_LENGTH = 24
 
-# User ka GPU naam -> Modal GPU string
 GPU_MAP = {
     "T4": "T4",
     "L4": "L4",
@@ -41,11 +39,8 @@ image = (
     )
 )
 
-# Drive credentials sirf sandbox ko milte hain (web function ko nahi)
 GOOGLE_DRIVE_SECRET = modal.Secret.from_name("google-drive")
 
-# Secret URL token: sirf web function ko milta hai (sandbox ko nahi)
-# Modal secret name: "mcp-path-token", key: MCP_PATH_TOKEN
 MCP_PATH_TOKEN_SECRET = modal.Secret.from_name("mcp-path-token")
 
 
@@ -93,7 +88,6 @@ def make_mcp_server():
         notes = []
         packages = packages or []
 
-        # ---- timeout limits ----
         try:
             timeout_seconds = int(timeout_seconds)
         except (TypeError, ValueError):
@@ -109,14 +103,12 @@ def make_mcp_server():
                 "Lamba kaam ho to wait=False use karo."
             )
 
-        # ---- GPU ----
         gpu_config = None
         if gpu:
             gpu_config = GPU_MAP.get(gpu.upper().strip())
             if gpu_config is None:
                 return f"Unsupported GPU: {gpu}. Use: {', '.join(GPU_MAP)}"
 
-        # ---- sandbox: code hi entrypoint hai, khatam hote hi sandbox band ----
         try:
             sandbox_image = modal.Image.debian_slim(python_version=python_version)
             if packages:
@@ -138,7 +130,6 @@ def make_mcp_server():
                 + _clip(str(e), 3000)
             )
 
-        # ---- fire-and-forget ----
         if not wait:
             sandbox_id = sb.object_id
             try:
@@ -157,7 +148,6 @@ def make_mcp_server():
                 ]
             )
 
-        # ---- wait for result ----
         try:
             remaining = max(5.0, MAX_WAIT_SECONDS - (time.monotonic() - started))
             await asyncio.wait_for(sb.wait.aio(), timeout=remaining)
@@ -199,7 +189,6 @@ def make_mcp_server():
 def web():
     from fastapi import FastAPI
 
-    # Secret URL: token ke bina /mcp path hi exist nahi karta (404)
     path_token = os.environ.get("MCP_PATH_TOKEN", "").strip()
     if len(path_token) < MIN_PATH_TOKEN_LENGTH:
         raise RuntimeError(
@@ -215,10 +204,8 @@ def web():
             f"Deployment version: {APP_VERSION}"
         )
 
-    # Token ko kabhi print/log nahi karna
     print(f"Starting PySandbox MCP {APP_VERSION}")
 
-    # Endpoint: /mcp/<MCP_PATH_TOKEN> (secret URL)
     mcp_app = mcp.http_app(
         path=f"/mcp/{path_token}",
         transport="streamable-http",
